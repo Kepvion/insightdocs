@@ -1,29 +1,18 @@
-# InsightDocs — Real-time Markdown Cloud Workspace
+# InsightDocs — Real-Time Markdown Workspace
 
-A distraction-free markdown note-taking and documentation engine built by **Priyanka Kumari (IIIT Agartala)**.
+A distraction-free split-pane Markdown workspace with DOMPurify XSS sanitization, live telemetry, and LocalStorage persistence.
 
----
+## Features
 
-## ⚡ Highlights
-* **Instant Split-Pane Live Preview:** Real-time markdown parsing with sanitized DOM injection.
-* **Auto-Save Engine:** Debounced persistence to browser LocalStorage.
-* **Metrics:** Live computing of word count, character count, and estimated reading time.
-* **Exporting:** One-click client-side export to `.md` format.
+- **Sanitized Split-Pane Preview:** Renders Markdown with Marked.js and sanitizes HTML output via DOMPurify (with safe plain-text fallback offline).
+- **Debounced Persistence:** Saves edits automatically to LocalStorage with live save-state feedback.
+- **Live Metrics:** Tracks word count, character count, and estimated reading time.
+- **Markdown Export:** Exports the active document as a `.md` file via Blob download with proper URL cleanup.
 
----
+## Usage
 
-## 🚀 How to Run Locally
-Double-click `index.html` to open in Chrome or Edge!
+Open `index.html` in any modern browser or serve the directory statically:
 
----
-
-## 📦 How to Push to GitHub
 ```bash
-cd C:\Users\LENOVO\.gemini\antigravity\scratch\insightdocs
-git init
-git add .
-git commit -m "feat: initial commit of InsightDocs markdown workspace"
-git branch -M main
-git remote add origin https://github.com/<your-username>/insightdocs.git
-git push -u origin main
+npx serve .
 ```
