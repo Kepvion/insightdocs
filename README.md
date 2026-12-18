@@ -4,10 +4,10 @@ A distraction-free split-pane Markdown workspace with DOMPurify XSS sanitization
 
 ## Features
 
-- **Sanitized Split-Pane Preview:** Renders Markdown with Marked.js and sanitizes HTML output via DOMPurify (with safe plain-text fallback offline).
-- **Debounced Persistence:** Saves edits automatically to LocalStorage with live save-state feedback.
-- **Live Metrics:** Tracks word count, character count, and estimated reading time.
-- **Markdown Export:** Exports the active document as a `.md` file via Blob download with proper URL cleanup.
+- **Sanitized Split-Pane Preview:** Renders Markdown (headings, lists, tables, links, code blocks) with Marked.js and sanitizes HTML via DOMPurify with plain-text fallback offline.
+- **Immediate & Debounced Persistence:** Saves edits to LocalStorage automatically (plus `Ctrl/Cmd + S` quick save, Clear, and Reset Sample controls).
+- **Live Metrics:** Tracks accurate word count, character count, and reading time (`0 min` when empty).
+- **Export & Copy:** Copies sanitized HTML output or exports `.md` via Blob download with proper URL cleanup.
 
 ## Usage
 
