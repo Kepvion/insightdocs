@@ -55,6 +55,10 @@
       <button id="copyHtmlBtn" type="button" onclick="copyRenderedHtml()" class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-slate-200 transition-all">
         Copy HTML
       </button>
+      <label class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-slate-200 transition-all cursor-pointer">
+        <span>Import .md</span>
+        <input id="importFileInput" type="file" accept=".md,.markdown,.txt" class="hidden" onchange="importMarkdownFile(event)">
+      </label>
       <button type="button" onclick="downloadMarkdown()" class="px-3.5 py-1.5 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 text-slate-200 transition-all flex items-center gap-1.5">
         <i data-lucide="download" class="w-3.5 h-3.5"></i>
         <span>Export .md</span>
@@ -222,6 +226,31 @@ const authenticateUser = async (req, res) => {
       document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
+
+    function importMarkdownFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = typeof reader.result === 'string' ? reader.result : '';
+        input.value = text;
+        renderPreview(text);
+        persistNow(text);
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const start = input.selectionStart;
+        const end = input.selectionEnd;
+        input.value = input.value.slice(0, start) + '  ' + input.value.slice(end);
+        input.selectionStart = input.selectionEnd = start + 2;
+        handleInput();
+      }
+    });
 
     function resetToSample() {
       if (input.value.trim() && !confirm('Restore the default sample specification?')) return;
